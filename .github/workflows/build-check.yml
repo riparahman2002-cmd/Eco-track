@@ -1,0 +1,16 @@
+name: Cloud App Build Check
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.9'
+      - name: Install Dependencies
+        run: pip install flask
+      - name: Run Syntax Check
+        run: python -m py_compile app.py
